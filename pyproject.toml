@@ -1,0 +1,24 @@
+[project]
+name = "prompt-lab"
+version = "0.1.0"
+description = "Naive vs structured vs chained LLM prompting, measured — local-only via Ollama."
+requires-python = ">=3.9"
+dependencies = [
+    "pydantic>=2.6",
+    "click>=8.1",
+    "ollama>=0.3.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+report = ["pandas>=2.0"]
+
+[project.scripts]
+prompt-lab = "prompt_lab.cli:cli"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["prompt_lab*"]
